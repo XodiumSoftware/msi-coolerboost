@@ -6,4 +6,6 @@ updates:
       interval: "daily"
     commit-message:
       prefix: "🤖 "
+    assignees:
+      - "illyrius666"
     open-pull-requests-limit: 10
