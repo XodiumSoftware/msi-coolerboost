@@ -33,6 +33,7 @@
 
 - Noctalia (v5) bar widget showing CoolerBoost status with click-to-toggle
 - Desktop notifications on toggle
+- Re-applies CoolerBoost after a suspend/resume, when the machine wakes with the mode still on
 - Keyboard shortcut support through Noctalia's plugin IPC
 - Installable from a git source, a local path source, or the state-dir drop-in
 

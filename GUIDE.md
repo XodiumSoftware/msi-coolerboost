@@ -110,6 +110,11 @@ error color while CoolerBoost is on.
 - **Left click:** toggle CoolerBoost
 - **Tooltip:** shows `MSI CoolerBoost: ON/OFF`
 
+The widget also handles suspend/resume. The MSI controller drops CoolerBoost
+when the machine sleeps, so after a resume the widget re-applies the boost bit
+itself when its state says ON. The automatic restore is silent; a failure is
+reported with an error notification.
+
 ### Keyboard Shortcut
 
 Press the key you bound (`XF86Launch7` is the MSI CoolerBoost button).

@@ -41,7 +41,7 @@ hosted by Noctalia's own bar.
 | File | Purpose |
 |------|---------|
 | `msi-coolerboost/plugin.toml` | Plugin manifest: `id = "xodium/msi-coolerboost"`, one `[[widget]]` entry `coolerboost` pointing at `widget.luau` |
-| `msi-coolerboost/widget.luau` | Bar widget entry script. Toggles via `sudo isw -b on/off`, reads `/tmp/isw_coolerboost` for state, renders a propeller glyph (error color when ON), and handles the `"toggle"` IPC event via `onIpc` |
+| `msi-coolerboost/widget.luau` | Bar widget entry script. Toggles via `sudo isw -b on/off`, reads `/tmp/isw_coolerboost` for state, renders a propeller glyph (error color when ON), handles the `"toggle"` IPC event via `onIpc`, and silently re-applies the mode after a resume |
 | `catalog.toml` | Source-repo catalog so the plugin can be listed and compat-checked from git without a full clone |
 
 An entry is addressed `<author>/<plugin>:<entry>`, so a niri keybind can call:
@@ -60,6 +60,11 @@ the state from the state file.
 - Mirrors `isw` internal state
 - Lives in `/tmp` so the state resets with the hardware on reboot; the widget
   re-reads it on every `update()` tick (1 s)
+- The MSI EC drops the boost bit across suspend while `/tmp` survives, so a
+  wall-clock gap of more than 10 s between `update()` ticks counts as a resume:
+  when the state file says ON, the widget re-runs `sudo isw -b on` once and
+  resets the timestamp. The restore is silent; failures use
+  `noctalia.notifyError`.
 
 ## niri Integration
 
