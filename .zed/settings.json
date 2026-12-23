@@ -1,0 +1,14 @@
+{
+  "lsp": {
+    "luau-lsp": {
+      "settings": {
+        "definitions": ["definitions/noctalia.d.luau"],
+        "luau-lsp": {
+          "sourcemap": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  }
+}

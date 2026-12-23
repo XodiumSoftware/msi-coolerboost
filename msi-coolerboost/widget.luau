@@ -1,3 +1,5 @@
+--!nolint FunctionUnused
+-- update, onClick and onIpc are entry points called by Noctalia, not this file.
 -- Noctalia bar widget for MSI CoolerBoost.
 --
 -- Shows a propeller glyph in the bar. The glyph uses the palette's error
